@@ -1,0 +1,23 @@
+# Computer A (Windows): NGINX + MongoDB + Directory Redis
+services:
+  directory-db:
+    image: mongo:7
+    container_name: haystack-directory-db
+    ports: ["27017:27017"]
+    volumes: ["mongo-data:/data/db"]
+
+  directory-cache:
+    image: redis:7-alpine
+    container_name: haystack-directory-cache
+    command: redis-server --maxmemory 128mb --maxmemory-policy allkeys-lru
+    ports: ["6380:6379"]
+
+  nginx:
+    image: nginx:alpine
+    container_name: haystack-nginx
+    ports: ["8080:80"]
+    volumes: ["./nginx/nginx.conf:/etc/nginx/nginx.conf:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+volumes:
+  mongo-data:
