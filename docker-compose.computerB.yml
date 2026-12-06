@@ -1,4 +1,4 @@
-# Computer B (second laptop / Ubuntu): Photo Redis cache
+# Computer B (second laptop / Ubuntu): Phot Redis cache
 services:
   photo-cache:
     image: redis:7-alpine
